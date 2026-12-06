@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trạm Bình Yên | Hỗ Trợ Sức Khỏe Tâm Lý Học Đường 3 Tầng</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#F4F7F5',
+                            100: '#E3ECE6',
+                            200: '#C7D9CE',
+                            300: '#9FC0AD',
+                            400: '#74A188',
+                            500: '#52856A',
+                            600: '#3F6A53',
+                            700: '#345544',
+                            800: '#2B4538',
+                            900: '#24392F',
+                        },
+                        cream: {
+                            50: '#FDFCFB',
+                            100: '#F9F6F0',
+                            200: '#F1EBE0',
+                        },
+                        skysoft: {
+                            50: '#F0F7FF',
+                            100: '#E0EFFE',
+                            500: '#3B82F6',
+                            600: '#2563EB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFCFB;
+            color: #24392F;
+        }
+        /* Custom scrollbar cho khung chat */
+        .chat-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: #F4F7F5;
+            border-radius: 10px;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #C7D9CE;
+            border-radius: 10px;
+        }
+        /* Hiệu ứng vòng tròn thở 4-7-8 */
+        .breathing-circle {
+            transition: transform 4s ease-in-out, background-color 1s ease;
+        }
+        .breathing-inhale {
+            transform: scale(1.45);
+            background-color: #74A188;
+        }
+        .breathing-hold {
+            transform: scale(1.45);
+            background-color: #52856A;
+        }
+        .breathing-exhale {
+            transform: scale(1);
+            background-color: #9FC0AD;
+        }
+        @keyframes pulse-gentle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        .animate-pulse-gentle {
+            animation: pulse-gentle 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sage-200 selection:text-sage-900">
+
+    <!-- ==================== THANH AN TOÀN TRÊN CÙNG & NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-sage-100 shadow-sm">
+        <!-- Dải thông báo nhanh & Nút Thoát Nhanh -->
+        <div class="bg-sage-800 text-white text-xs sm:text-sm py-1.5 px-4">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>Không gian bảo mật & ẩn danh dành riêng cho học sinh THPT</span>
+                </div>
+                <div class="flex items-center gap-3 ml-auto">
+                    <span class="hidden md:inline text-sage-200">Cần rời trang ngay lập tức?</span>
+                    <button onclick="quickExit()" title="Chuyển ngay sang Google.com" class="bg-amber-400 hover:bg-amber-300 text-sage-950 font-bold px-3 py-1 rounded-full text-xs flex items-center gap-1.5 transition shadow-sm cursor-pointer">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>THOÁT NHANH (ESC)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navbar chính -->
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-2xl bg-sage-500 text-white flex items-center justify-center shadow-md group-hover:bg-sage-600 transition">
+                    <i class="fa-solid fa-seedling text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-lg text-sage-900 tracking-tight block leading-none">Trạm Bình Yên</span>
+                    <span class="text-[11px] text-sage-500 font-medium">Hỗ trợ tâm lý học đường 3 tầng</span>
+                </div>
+            </a>
+
+            <!-- Menu Desktop -->
+            <div class="hidden lg:flex items-center gap-6 text-sm font-medium text-sage-700">
+                <a href="#mo-hinh" class="hover:text-sage-500 transition">Mô hình 3 Tầng & 3 Không</a>
+                <a href="#tu-van" class="hover:text-sage-500 transition">Tư vấn Ẩn danh</a>
+                <a href="#nhat-ky" class="hover:text-sage-500 transition">Nhật ký Cảm xúc</a>
+                <a href="#kien-thuc" class="hover:text-sage-500 transition">Góc Kiến thức</a>
+                <a href="#so-lieu" class="hover:text-sage-500 transition">Số liệu & CTV</a>
+            </div>
+
+            <!-- Nút hành động nhanh -->
+            <div class="flex items-center gap-2.5">
+                <span id="nav-user-badge" class="hidden sm:inline-flex items-center gap-1.5 bg-sage-100 text-sage-800 text-xs font-semibold px-3 py-1.5 rounded-full border border-sage-200">
+                    <i class="fa-solid fa-user-secret text-sage-600"></i>
+                    <span id="nav-anon-id">Chưa định danh</span>
+                </span>
+                <button onclick="openSOSModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-full shadow-md flex items-center gap-1.5 transition animate-pulse-gentle cursor-pointer">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <span>SOS Khẩn Cấp</span>
+                </button>
+                <!-- Mobile menu button -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-sage-700 hover:bg-sage-100">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-sage-100 px-4 py-3 space-y-2 shadow-lg">
+            <a href="#mo-hinh" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-sage-50 text-sage-800 font-medium">Mô hình 3 Tầng & Nguyên tắc 3 Không</a>
+            <a href="#tu-van" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-sage-50 text-sage-800 font-medium">Box Chat & Tư vấn Ẩn danh</a>
+            <a href="#nhat-ky" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-sage-50 text-sage-800 font-medium">Nhật ký Cảm xúc</a>
+            <a href="#kien-thuc" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-sage-50 text-sage-800 font-medium">Góc Kiến thức & Thực hành</a>
+            <a href="#so-lieu" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-sage-50 text-sage-800 font-medium">Tổng hợp Số liệu & Cổng CTV</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION & MIỄN TRỪ TRÁCH NHIỆM ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-sage-50 via-cream-100 to-cream-50 pt-8 pb-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            
+            <!-- BANNER MIỄN TRỪ TRÁCH NHIỆM (BẮT BUỘC TRÊN TRANG CHỦ) -->
+            <div class="mb-8 bg-amber-50 border-l-4 border-amber-500 rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-shield-heart text-xl"></i>
+                </div>
+                <div class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+                    <strong class="font-bold uppercase tracking-wide text-amber-800 block mb-0.5">Lưu ý quan trọng & Miễn trừ trách nhiệm:</strong>
+                    Kênh website là không gian lắng nghe và hỗ trợ đồng đẳng ban đầu, hoàn toàn <strong>KHÔNG</strong> thay thế cho khám chữa bệnh y tế, chẩn đoán tâm lý chuyên sâu hay cấp cứu khẩn cấp. Nếu bạn hoặc bạn bè đang gặp nguy hiểm tính mạng, hãy bấm nút <button onclick="openSOSModal()" class="underline font-bold text-rose-600 hover:text-rose-800">SOS Khẩn Cấp</button> hoặc gọi ngay <strong>111</strong> / <strong>115</strong>.
+                </div>
+            </div>
+
+            <!-- Nội dung Hero chính -->
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-white border border-sage-200 px-3.5 py-1.5 rounded-full text-xs font-semibold text-sage-700 shadow-sm">
+                        <i class="fa-solid fa-lock text-sage-500"></i>
+                        <span>100% Mã hóa ẩn danh • Tuân thủ đạo đức tâm lý học đường</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-sage-900 leading-tight">
+                        Bạn không phải bước qua những ngày bão giông <span class="text-sage-600">một mình.</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-sage-700 leading-relaxed">
+                        "Trạm Bình Yên" kết nối học sinh THPT với mạng lưới hỗ trợ 3 tầng an toàn: từ những người bạn đồng hành cùng trang lứa đến tổ tư vấn tâm lý học đường và chuyên gia tuyến trên.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#tu-van" class="bg-sage-600 hover:bg-sage-700 text-white font-semibold px-6 py-3.5 rounded-2xl shadow-md hover:shadow-lg transition flex items-center gap-2">
+                            <i class="fa-regular fa-comments"></i>
+                            <span>Trò chuyện ẩn danh ngay</span>
+                        </a>
+                        <a href="#nhat-ky" class="bg-white hover:bg-sage-50 text-sage-800 border border-sage-200 font-semibold px-6 py-3.5 rounded-2xl shadow-sm transition flex items-center gap-2">
+                            <i class="fa-regular fa-face-smile"></i>
+                            <span>Ghi nhật ký cảm xúc</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Thẻ tóm tắt an toàn & Đồng thuận nhanh -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sage-100 shadow-xl space-y-5">
+                        <div class="flex items-center justify-between border-b border-sage-100 pb-4">
+                            <div>
+                                <h2 class="font-bold text-lg text-sage-900">Hộ Chiếu Ẩn Danh Của Bạn</h2>
+                                <p class="text-xs text-sage-500">Không lưu tên thật, số điện thoại hay lớp học</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-2xl bg-skysoft-50 text-skysoft-600 flex items-center justify-center">
+                                <i class="fa-solid fa-id-card-clip text-2xl"></i>
+                            </div>
+                        </div>
+
+                        <div id="consent-box-status" class="bg-sage-50 rounded-2xl p-4 border border-sage-200">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-medium text-sage-600">Mã định danh hiện tại:</span>
+                                <span id="hero-anon-code" class="font-mono font-bold text-base text-sage-800 bg-white px-3 py-0.5 rounded-lg border border-sage-200">Chưa kích hoạt</span>
+                            </div>
+                            <p id="hero-consent-desc" class="text-xs text-sage-600 leading-relaxed">
+                                Vui lòng xác nhận Phiếu đồng thuận tự nguyện (và sự đồng ý của phụ huynh nếu bạn dưới 18 tuổi) ở mục bên dưới để nhận mã trò chuyện.
+                            </p>
+                        </div>
+
+                        <a href="#dong-thuan" class="w-full py-3 px-4 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-semibold text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-file-signature"></i>
+                            <span>Xem & Ký Đồng Thuận Ẩn Danh</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MÔ HÌNH 3 TẦNG & NGUYÊN TẮC 3 KHÔNG ==================== -->
+    <section id="mo-hinh" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-sage-600 bg-sage-100 px-3 py-1 rounded-full">Cấu trúc bảo vệ toàn diện</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-sage-900">Mô Hình Hỗ Trợ Tâm Lý Học Đường 3 Tầng</h2>
+            <p class="text-sm sm:text-base text-sage-600">
+                Mỗi vấn đề của bạn đều được lắng nghe ở đúng cấp độ phù hợp, đảm bảo sự gần gũi từ bạn bè và tính chuyên môn cao từ chuyên gia.
+            </p>
+        </div>
+
+        <!-- 3 Cards Tầng Hỗ Trợ -->
+        <div class="grid md:grid-cols-3 gap-6 mb-12">
+            <!-- Tầng 1 -->
+            <div class="bg-white rounded-3xl p-6 border border-sage-100 shadow-sm hover:shadow-md transition relative overflow-hidden">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-xl mb-4">1</div>
+                <span class="inline-block text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg mb-2">Tầng 1 • Phòng ngừa & Lắng nghe</span>
+                <h3 class="text-xl font-bold text-sage-900 mb-2">Bạn Đồng Hành Tại Lớp</h3>
+                <p class="text-sm text-sage-600 leading-relaxed mb-4">
+                    Những người bạn cùng trang lứa được tập huấn kỹ năng lắng nghe tích cực, thấu cảm. Nơi chia sẻ chuyện học tập, tình bạn, áp lực hàng ngày một cách tự nhiên nhất.
+                </p>
+                <div class="text-xs text-sage-500 border-t border-sage-100 pt-3 flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-right text-emerald-500"></i>
+                    <span>Chuyển lên Tầng 2 nếu vấn đề kéo dài</span>
+                </div>
+            </div>
+
+            <!-- Tầng 2 -->
+            <div class="bg-white rounded-3xl p-6 border border-skysoft-100 shadow-sm hover:shadow-md transition relative overflow-hidden">
+                <div class="w-12 h-12 rounded-2xl bg-skysoft-100 text-skysoft-600 flex items-center justify-center font-bold text-xl mb-4">2</div>
+                <span class="inline-block text-xs font-semibold text-skysoft-600 bg-skysoft-50 px-2.5 py-1 rounded-lg mb-2">Tầng 2 • Hỗ trợ đồng đẳng chuyên sâu</span>
+                <h3 class="text-xl font-bold text-sage-900 mb-2">Nhóm Nòng Cốt Cấp Trường</h3>
+                <p class="text-sm text-sage-600 leading-relaxed mb-4">
+                    Đội ngũ CTV học sinh nòng cốt của CLB Tâm lý trường, được đào tạo bài bản về sơ cứu tâm lý ban đầu, sàng lọc dấu hiệu căng thẳng và hướng dẫn kỹ năng tự điều chỉnh.
+                </p>
+                <div class="text-xs text-sage-500 border-t border-sage-100 pt-3 flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-right text-skysoft-500"></i>
+                    <span>Chuyển tuyến Tầng 3 khi có dấu hiệu nguy cơ</span>
+                </div>
+            </div>
+
+            <!-- Tầng 3 -->
+            <div class="bg-white rounded-3xl p-6 border border-indigo-100 shadow-sm hover:shadow-md transition relative overflow-hidden">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-xl mb-4">3</div>
+                <span class="inline-block text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg mb-2">Tầng 3 • Can thiệp & Chuyên môn</span>
+                <h3 class="text-xl font-bold text-sage-900 mb-2">Tổ Tư Vấn & Chuyên Gia</h3>
+                <p class="text-sm text-sage-600 leading-relaxed mb-4">
+                    Giáo viên phụ trách công tác tư vấn tâm lý học đường kết nối cùng các bác sĩ tâm thần, chuyên gia tâm lý lâm sàng tuyến trên để hỗ trợ chuyên sâu và can thiệp khẩn cấp.
+                </p>
+                <div class="text-xs text-sage-500 border-t border-sage-100 pt-3 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-indigo-500"></i>
+                    <span>Bảo mật chuyên môn & Phối hợp gia đình</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- NGUYÊN TẮC ĐẠO ĐỨC "3 KHÔNG" & CỔNG ĐỒNG THUẬN -->
+        <div id="dong-thuan" class="grid lg:grid-cols-12 gap-8 items-stretch">
+            <!-- Cột Nguyên tắc 3 Không -->
+            <div class="lg:col-span-6 bg-sage-800 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg">
+                <div>
+                    <div class="inline-flex items-center gap-2 bg-sage-700 text-sage-100 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                        <span>Quy chuẩn đạo đức nghiên cứu & thực hành</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3">Nguyên Tắc "3 KHÔNG" Của Cộng Tác Viên</h3>
+                    <p class="text-sm text-sage-200 mb-6 leading-relaxed">
+                        Để đảm bảo an toàn tuyệt đối cho học sinh, mọi cộng tác viên đồng đẳng (Tầng 1 & Tầng 2) bắt buộc tuân thủ giới hạn vai trò nghiêm ngặt:
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="bg-sage-700/70 rounded-2xl p-4 border border-sage-600 flex items-start gap-3.5">
+                            <div class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center shrink-0 font-bold">1</div>
+                            <div>
+                                <h4 class="font-bold text-base text-white">KHÔNG chẩn đoán bệnh lý</h4>
+                                <p class="text-xs text-sage-200 mt-0.5">Không tự ý gán nhãn rối loạn tâm thần hay kê đơn, khuyên dùng thuốc dưới mọi hình thức.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-sage-700/70 rounded-2xl p-4 border border-sage-600 flex items-start gap-3.5">
+                            <div class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center shrink-0 font-bold">2</div>
+                            <div>
+                                <h4 class="font-bold text-base text-white">KHÔNG tự ý trị liệu ca nặng</h4>
+                                <p class="text-xs text-sage-200 mt-0.5">Khi nhận thấy khủng hoảng tâm lý vượt quá phạm vi lắng nghe thông thường, phải chuyển tuyến ngay lên Tầng 3.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-sage-700/70 rounded-2xl p-4 border border-sage-600 flex items-start gap-3.5">
+                            <div class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-300 flex items-center justify-center shrink-0 font-bold">3</div>
+                            <div>
+                                <h4 class="font-bold text-base text-white">KHÔNG giữ bí mật dấu hiệu tự hại / xâm hại</h4>
+                                <p class="text-xs text-sage-200 mt-0.5">Nguyên tắc bảo mật được gỡ bỏ ngay lập tức để kích hoạt quy trình bảo vệ khẩn cấp tới chuyên gia/cơ quan chức năng khi có nguy cơ tự tử, tự hại hoặc bị xâm hại.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cột Xác nhận Đồng thuận & Cấp mã ẩn danh -->
+            <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-sage-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-2 text-sage-600 text-xs font-bold uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span>Đạo đức nghiên cứu & Bảo vệ trẻ em</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-sage-900 mb-3">Phiếu Đồng Thuận & Mã Hóa Ẩn Danh</h3>
+                    <p class="text-sm text-sage-600 mb-5 leading-relaxed">
+                        Hệ thống không thu thập họ tên, số điện thoại hay địa chỉ IP. Dữ liệu trò chuyện được mã hóa theo mã định danh ngẫu nhiên phục vụ hỗ trợ và thống kê khoa học ẩn danh.
+                    </p>
+
+                    <div class="space-y-3.5 bg-cream-100 p-4 rounded-2xl border border-sage-100 text-sm text-sage-800">
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-voluntary" class="mt-1 w-4 h-4 rounded text-sage-600 focus:ring-sage-500">
+                            <span>Tôi tham gia trò chuyện trên tinh thần <strong>hoàn toàn tự nguyện</strong> và hiểu rõ website không thay thế khám chữa bệnh y tế.</span>
+                        </label>
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-parent" class="mt-1 w-4 h-4 rounded text-sage-600 focus:ring-sage-500">
+                            <span>Tôi xác nhận <strong>đã có sự đồng thuận của Phụ huynh / Người giám hộ</strong> (đối với học sinh dưới 18 tuổi) theo quy định đạo đức dự án.</span>
+                        </label>
+                        <label class="flex items-start gap-3 cursor-pointer">
+                            <input type="checkbox" id="chk-safety" class="mt-1 w-4 h-4 rounded text-sage-600 focus:ring-sage-500">
+                            <span>Tôi đồng ý với quy tắc <strong>"Không giữ bí mật đối với nguy cơ tự hại hoặc xâm hại"</strong> để bảo vệ an toàn cho chính mình.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-sage-100">
+                    <div id="consent-message" class="hidden mb-3 text-xs font-medium p-3 rounded-xl"></div>
+                    <button onclick="activateAnonymousID()" class="w-full bg-sage-600 hover:bg-sage-700 text-white font-bold py-3.5 px-6 rounded-2xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-key"></i>
+                        <span>Xác Nhận Đồng Thuận & Cấp Mã Ẩn Danh</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BOX CHAT & TƯ VẤN ẨN DANH THÔNG MINH ==================== -->
+    <section id="tu-van" class="py-16 px-4 sm:px-6 lg:px-8 bg-sage-50/70 border-y border-sage-100">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-sage-600 bg-white px-3 py-1 rounded-full border border-sage-200">Lắng nghe không phán xét</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-sage-900">Box Chat & Tư Vấn Ẩn Danh</h2>
+                <p class="text-sm text-sage-600">Chọn mức độ tâm trạng để hệ thống kết nối bạn với đúng tầng hỗ trợ phù hợp nhất.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border border-sage-200 overflow-hidden">
+                <!-- DẢI MIỄN TRỪ TRÁCH NHIỆM GHIM CỐ ĐỊNH ĐẦU KHUNG CHAT -->
+                <div class="bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-xs text-amber-900 flex items-center gap-2.5">
+                    <i class="fa-solid fa-circle-info text-amber-600 shrink-0"></i>
+                    <span>
+                        <strong>Miễn trừ trách nhiệm:</strong> Kênh website là không gian lắng nghe và hỗ trợ đồng đẳng ban đầu, hoàn toàn <strong>KHÔNG</strong> thay thế cho khám chữa bệnh y tế, chẩn đoán tâm lý chuyên sâu hay cấp cứu khẩn cấp.
+                    </span>
+                </div>
+
+                <!-- BƯỚC 1: SÀNG LỌC PHÂN TẦNG (TRIAGE) -->
+                <div id="triage-panel" class="p-6 sm:p-8 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-sage-100">
+                        <div>
+                            <h3 class="font-bold text-lg text-sage-900">Bước 1: Hôm nay bạn đang cảm thấy thế nào?</h3>
+                            <p class="text-xs text-sage-500">Chọn một lựa chọn bên dưới để kết nối đúng người hỗ trợ</p>
+                        </div>
+                        <span id="chat-triage-id" class="text-xs font-mono font-semibold bg-sage-100 text-sage-800 px-3 py-1.5 rounded-xl">
+                            Mã của bạn: #HS-KHÁCH
+                        </span>
+                    </div>
+
+                    <div class="grid sm:grid-cols-3 gap-4">
+                        <!-- Lựa chọn Tầng 1 -->
+                        <button onclick="startChatSession(1)" class="text-left p-5 rounded-2xl border-2 border-sage-100 hover:border-emerald-500 hover:bg-emerald-50/40 transition group cursor-pointer">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-2xl">🌤️</span>
+                                <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">Kết nối Tầng 1</span>
+                            </div>
+                            <h4 class="font-bold text-sage-900 group-hover:text-emerald-800 mb-1">Muốn tâm sự nhẹ nhàng</h4>
+                            <p class="text-xs text-sage-600 leading-relaxed">Chuyện trường lớp, áp lực điểm số, tình bạn hoặc chỉ cần một người bạn cùng trang lứa lắng nghe.</p>
+                        </button>
+
+                        <!-- Lựa chọn Tầng 2 -->
+                        <button onclick="startChatSession(2)" class="text-left p-5 rounded-2xl border-2 border-sage-100 hover:border-skysoft-500 hover:bg-skysoft-50/40 transition group cursor-pointer">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-2xl">🌧️</span>
+                                <span class="text-[11px] font-bold bg-skysoft-100 text-skysoft-700 px-2.5 py-0.5 rounded-full">Kết nối Tầng 2</span>
+                            </div>
+                            <h4 class="font-bold text-sage-900 group-hover:text-skysoft-700 mb-1">Căng thẳng, lo âu kéo dài</h4>
+                            <p class="text-xs text-sage-600 leading-relaxed">Mất động lực, xung đột gia đình, khó ngủ, cần CTV nòng cốt hướng dẫn kỹ năng cân bằng.</p>
+                        </button>
+
+                        <!-- Lựa chọn Tầng 3 -->
+                        <button onclick="startChatSession(3)" class="text-left p-5 rounded-2xl border-2 border-sage-100 hover:border-indigo-500 hover:bg-indigo-50/40 transition group cursor-pointer">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-2xl">⛈️</span>
+                                <span class="text-[11px] font-bold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">Kết nối Tầng 3</span>
+                            </div>
+                            <h4 class="font-bold text-sage-900 group-hover:text-indigo-800 mb-1">Khủng hoảng / Cần chuyên gia</h4>
+                            <p class="text-xs text-sage-600 leading-relaxed">Cảm thấy bế tắc nghiêm trọng, bị bắt nạt/xâm hại hoặc cần gặp trực tiếp Giáo viên tâm lý trường.</p>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BƯỚC 2: KHUNG CHAT TRỰC TIẾP (Ẩn mặc định cho đến khi chọn Tầng) -->
+                <div id="chat-interface" class="hidden flex flex-col h-[540px]">
+                    <!-- Header khung chat -->
+                    <div class="bg-sage-800 text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div id="supporter-avatar" class="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center font-bold text-white shadow">
+                                T1
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 id="supporter-name" class="font-bold text-sm sm:text-base">Bạn Đồng Hành Tầng 1</h4>
+                                    <span class="inline-flex items-center gap-1 text-[11px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Trực tuyến
+                                    </span>
+                                </div>
+                                <p id="supporter-role" class="text-xs text-sage-200">Lắng nghe đồng đẳng • Tuân thủ nguyên tắc 3 Không</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <!-- Nút chuyển tuyến lên Tầng 3 -->
+                            <button id="btn-escalate" onclick="escalateToTier3()" class="bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-semibold px-3 py-2 rounded-xl transition flex items-center gap-1.5 shadow cursor-pointer">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                <span>Chuyển tuyến Tầng 3</span>
+                            </button>
+                            <button onclick="resetChatTriage()" class="bg-sage-700 hover:bg-sage-600 text-sage-100 text-xs px-3 py-2 rounded-xl transition cursor-pointer" title="Đổi tầng hỗ trợ">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Banner Cảnh báo rủi ro tự động (Ẩn mặc định, bật khi phát hiện từ khóa nguy hiểm) -->
+                    <div id="auto-risk-banner" class="hidden bg-rose-600 text-white px-4 py-3 text-xs sm:text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-inner">
+                        <div class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-triangle-exclamation text-xl text-amber-300 mt-0.5"></i>
+                            <div>
+                                <strong class="font-bold block">CẢNH BÁO AN TOÀN TỰ ĐỘNG & KÍCH HOẠT CHUYỂN TUYẾN TẦNG 3</strong>
+                                <span>Hệ thống nhận thấy bạn đang trải qua cảm xúc rất nặng nề hoặc nguy cơ mất an toàn. Theo nguyên tắc "Không giữ bí mật dấu hiệu tự hại/xâm hại", cuộc trò chuyện đã được ưu tiên kết nối tới <strong>Chuyên gia Tầng 3</strong>.</span>
+                            </div>
+                        </div>
+                        <button onclick="openSOSModal()" class="shrink-0 bg-white text-rose-700 font-bold px-3.5 py-2 rounded-xl text-xs shadow hover:bg-rose-50 cursor-pointer">
+                            Gọi 111 / SOS Ngay
+                        </button>
+                    </div>
+
+                    <!-- Nội dung tin nhắn -->
+                    <div id="chat-messages" class="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4 bg-cream-50 chat-scroll">
+                        <!-- Tin nhắn sẽ được render bằng JS -->
+                    </div>
+
+                    <!-- Gợi ý câu mở đầu nhanh -->
+                    <div class="bg-white px-4 py-2 border-t border-sage-100 flex gap-2 overflow-x-auto text-xs">
+                        <button onclick="sendQuickPrompt('Mình đang thấy rất áp lực vì kỳ thi sắp tới...')" class="shrink-0 bg-sage-50 hover:bg-sage-100 text-sage-700 px-3 py-1.5 rounded-full border border-sage-200 transition cursor-pointer">
+                            "Mình đang áp lực thi cử..."
+                        </button>
+                        <button onclick="sendQuickPrompt('Mình thấy lạc lõng và khó chia sẻ với bố mẹ.')" class="shrink-0 bg-sage-50 hover:bg-sage-100 text-sage-700 px-3 py-1.5 rounded-full border border-sage-200 transition cursor-pointer">
+                            "Mình khó chia sẻ với bố mẹ..."
+                        </button>
+                        <button onclick="sendQuickPrompt('Mình chỉ muốn có người lắng nghe một chút thôi.')" class="shrink-0 bg-sage-50 hover:bg-sage-100 text-sage-700 px-3 py-1.5 rounded-full border border-sage-200 transition cursor-pointer">
+                            "Chỉ cần người lắng nghe..."
+                        </button>
+                    </div>
+
+                    <!-- Ô nhập tin nhắn -->
+                    <form onsubmit="handleSendMessage(event)" class="bg-white p-3 sm:p-4 border-t border-sage-200 flex items-center gap-2.5">
+                        <input type="text" id="chat-input" placeholder="Nhập điều bạn muốn chia sẻ (hoàn toàn ẩn danh)..." class="flex-1 bg-sage-50 border border-sage-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-sage-500 focus:bg-white transition" autocomplete="off">
+                        <button type="submit" class="bg-sage-600 hover:bg-sage-700 text-white font-semibold px-5 py-3 rounded-2xl transition flex items-center gap-2 shadow-sm cursor-pointer">
+                            <span class="hidden sm:inline">Gửi</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NHẬT KÝ CẢM XÚC (MOOD TRACKER) ==================== -->
+    <section id="nhat-ky" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- Form ghi nhận cảm xúc -->
+            <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-sage-100 shadow-sm space-y-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-sage-600 bg-sage-100 px-3 py-1 rounded-full">Chăm sóc bản thân mỗi ngày</span>
+                    <h2 class="text-2xl font-bold text-sage-900 mt-2">Nhật Ký Cảm Xúc Cá Nhân</h2>
+                    <p class="text-xs sm:text-sm text-sage-500 mt-1">
+                        Dữ liệu chỉ lưu cục bộ trên trình duyệt của riêng bạn (LocalStorage), không gửi lên máy chủ.
+                    </p>
+                </div>
+
+                <!-- Chọn Emoji -->
+                <div>
+                    <label class="block text-sm font-semibold text-sage-800 mb-3">1. Chọn trạng thái gần nhất với bạn lúc này:</label>
+                    <div class="grid grid-cols-5 gap-2 sm:gap-3" id="mood-selector">
+                        <button type="button" onclick="selectMood('Rất vui', '😄', 5, this)" class="mood-btn flex flex-col items-center p-3 rounded-2xl border-2 border-sage-100 hover:border-sage-400 transition cursor-pointer">
+                            <span class="text-2xl sm:text-3xl mb-1">😄</span>
+                            <span class="text-[11px] font-medium text-sage-700">Rất vui</span>
+                        </button>
+                        <button type="button" onclick="selectMood('Bình yên', '🙂', 4, this)" class="mood-btn flex flex-col items-center p-3 rounded-2xl border-2 border-sage-100 hover:border-sage-400 transition cursor-pointer">
+                            <span class="text-2xl sm:text-3xl mb-1">🙂</span>
+                            <span class="text-[11px] font-medium text-sage-700">Bình yên</span>
+                        </button>
+                        <button type="button" onclick="selectMood('Hơi mệt', '😐', 3, this)" class="mood-btn flex flex-col items-center p-3 rounded-2xl border-2 border-sage-100 hover:border-sage-400 transition cursor-pointer">
+                            <span class="text-2xl sm:text-3xl mb-1">😐</span>
+                            <span class="text-[11px] font-medium text-sage-700">Hơi mệt</span>
+                        </button>
+                        <button type="button" onclick="selectMood('Lo âu', '😟', 2, this)" class="mood-btn flex flex-col items-center p-3 rounded-2xl border-2 border-sage-100 hover:border-sage-400 transition cursor-pointer">
+                            <span class="text-2xl sm:text-3xl mb-1">😟</span>
+                            <span class="text-[11px] font-medium text-sage-700">Lo âu</span>
+                        </button>
+                        <button type="button" onclick="selectMood('Buồn bã', '😢', 1, this)" class="mood-btn flex flex-col items-center p-3 rounded-2xl border-2 border-sage-100 hover:border-sage-400 transition cursor-pointer">
+                            <span class="text-2xl sm:text-3xl mb-1">😢</span>
+                            <span class="text-[11px] font-medium text-sage-700">Buồn bã</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ghi chú ngắn -->
+                <div>
+                    <label for="mood-note" class="block text-sm font-semibold text-sage-800 mb-2">2. Một dòng ghi chú cho hôm nay (không bắt buộc):</label>
+                    <textarea id="mood-note" rows="3" placeholder="Điều gì đã làm bạn mỉm cười hoặc bận tâm hôm nay?..." class="w-full bg-cream-50 border border-sage-200 rounded-2xl p-3.5 text-sm focus:outline-none focus:border-sage-500"></textarea>
+                </div>
+
+                <button onclick="saveMoodEntry()" class="w-full bg-sage-600 hover:bg-sage-700 text-white font-semibold py-3.5 rounded-2xl shadow-sm transition cursor-pointer">
+                    Lưu Nhật Ký Hôm Nay
+                </button>
+
+                <!-- Gợi ý thông minh theo cảm xúc -->
+                <div id="mood-suggestion-box" class="hidden bg-skysoft-50 border border-skysoft-100 rounded-2xl p-4 text-sm text-sage-800 space-y-2">
+                    <div class="font-bold text-skysoft-700 flex items-center gap-2">
+                        <i class="fa-solid fa-sparkles"></i>
+                        <span>Gợi ý chăm sóc dành riêng cho bạn:</span>
+                    </div>
+                    <p id="mood-suggestion-text" class="text-xs sm:text-sm leading-relaxed text-sage-700"></p>
+                </div>
+            </div>
+
+            <!-- Biểu đồ & Lịch sử cảm xúc -->
+            <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-sage-100 shadow-sm space-y-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-sage-900">Biểu Đồ Tâm Trạng Gần Đây</h3>
+                        <p class="text-xs text-sage-500">Theo dõi sự biến chuyển cảm xúc để thấu hiểu chính mình</p>
+                    </div>
+                    <button onclick="clearMoodHistory()" class="text-xs text-rose-600 hover:underline cursor-pointer">Xóa lịch sử</button>
+                </div>
+
+                <!-- Biểu đồ cột trực quan -->
+                <div class="bg-sage-50 rounded-2xl p-5 border border-sage-100">
+                    <div id="mood-chart-bars" class="h-40 flex items-end justify-around gap-2 pt-6 border-b border-sage-200">
+                        <!-- Render bằng JS -->
+                    </div>
+                    <div id="mood-chart-labels" class="flex justify-around gap-2 pt-2 text-[11px] font-medium text-sage-600">
+                        <!-- Render bằng JS -->
+                    </div>
+                </div>
+
+                <!-- Danh sách ghi chú gần nhất -->
+                <div>
+                    <h4 class="text-sm font-bold text-sage-800 mb-3">Nhật ký đã lưu trên máy của bạn:</h4>
+                    <div id="mood-history-list" class="space-y-2.5 max-h-52 overflow-y-auto chat-scroll pr-1">
+                        <!-- Render bằng JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GÓC KIẾN THỨC & THỰC HÀNH NHANH ==================== -->
+    <section id="kien-thuc" class="py-16 px-4 sm:px-6 lg:px-8 bg-cream-100 border-y border-sage-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-sage-600 bg-white px-3 py-1 rounded-full border border-sage-200">Bộ công cụ sơ cứu tinh thần</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-sage-900">Góc Kiến Thức & Kỹ Năng Tự Chăm Sóc</h2>
+                <p class="text-sm text-sage-600">Thực hành ngay các bài tập giảm căng thẳng khoa học hoặc đọc cẩm nang tâm lý học đường.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Bài tập tương tác: Kỹ thuật thở 4-7-8 -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-sage-200 shadow-sm flex flex-col items-center justify-between text-center">
+                    <div>
+                        <span class="inline-block text-xs font-bold text-sage-600 bg-sage-100 px-3 py-1 rounded-full mb-2">Thực hành tương tác 1 phút</span>
+                        <h3 class="text-xl font-bold text-sage-900">Kỹ Thuật Thở 4 - 7 - 8</h3>
+                        <p class="text-xs text-sage-500 mt-1">Giúp làm dịu hệ thần kinh giao cảm khi tim đập nhanh, lo âu trước giờ kiểm tra.</p>
+                    </div>
+
+                    <!-- Vòng tròn mô phỏng nhịp thở -->
+                    <div class="my-8 relative flex items-center justify-center w-48 h-48">
+                        <div id="breath-circle" class="breathing-circle w-32 h-32 rounded-full bg-sage-300/60 flex items-center justify-center shadow-inner">
+                            <div class="w-24 h-24 rounded-full bg-white flex flex-col items-center justify-center shadow-sm">
+                                <span id="breath-phase" class="font-bold text-sm text-sage-800">Sẵn sàng</span>
+                                <span id="breath-timer" class="text-xs font-mono text-sage-500 mt-0.5">4s - 7s - 8s</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full space-y-2">
+                        <button id="breath-btn" onclick="toggleBreathingExercise()" class="w-full bg-sage-600 hover:bg-sage-700 text-white font-semibold py-3 rounded-2xl transition cursor-pointer">
+                            Bắt Đầu Luyện Thở
+                        </button>
+                        <p class="text-[11px] text-sage-400">Hít vào mũi (4s) • Giữ hơi (7s) • Thở ra miệng (8s)</p>
+                    </div>
+                </div>
+
+                <!-- 4 Thẻ kiến thức chọn lọc -->
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-3xl p-5 border border-sage-100 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-hand-sparkles"></i>
+                            </div>
+                            <h4 class="font-bold text-base text-sage-900 mb-1.5">Quy tắc 5-4-3-2-1 Neo Giữ Tâm Trí</h4>
+                            <p class="text-xs text-sage-600 leading-relaxed">
+                                Khi hoảng loạn hoặc suy nghĩ quá nhiều (overthinking), hãy gọi tên: <strong>5</strong> thứ bạn nhìn thấy, <strong>4</strong> thứ chạm được, <strong>3</strong> âm thanh nghe thấy, <strong>2</strong> mùi hương và <strong>1</strong> vị trong miệng.
+                            </p>
+                        </div>
+                        <button onclick="openArticleModal('Quy tắc 5-4-3-2-1 Neo Giữ Tâm Trí', 'Kỹ thuật Grounding (tiếp đất) giúp kéo tâm trí bạn thoát khỏi vòng xoáy lo âu về tương lai hoặc ký ức buồn để quay về thực tại an toàn.<br><br><strong>Cách thực hiện chậm rãi:</strong><br>1. <b>5 điều nhìn thấy:</b> Nhìn quanh phòng và gọi tên 5 đồ vật (cây bút, chiếc lá ngoài cửa sổ...).<br>2. <b>4 điều chạm thấy:</b> Cảm nhận mặt bàn mát lạnh, vải áo, bàn chân chạm sàn.<br>3. <b>3 âm thanh:</b> Tiếng quạt quay, tiếng chim, tiếng nhịp thở.<br>4. <b>2 mùi hương:</b> Mùi giấy vở, mùi tinh dầu hoặc không khí.<br>5. <b>1 điều tích cực về bản thân:</b> Nhắc nhở rằng bạn đang an toàn ngay lúc này.')" class="mt-4 text-xs font-bold text-sage-600 hover:text-sage-800 flex items-center gap-1 cursor-pointer">
+                            <span>Đọc hướng dẫn chi tiết</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white rounded-3xl p-5 border border-sage-100 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-skysoft-100 text-skysoft-600 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-book-open-reader"></i>
+                            </div>
+                            <h4 class="font-bold text-base text-sage-900 mb-1.5">Vượt Qua Áp Lực Thi Cử & Kỳ Vọng</h4>
+                            <p class="text-xs text-sage-600 leading-relaxed">
+                                Điểm số phản ánh một bài kiểm tra, không định nghĩa giá trị con người bạn. Học cách chia nhỏ mục tiêu học tập theo phương pháp Pomodoro 25/5 để tránh kiệt sức (burnout).
+                            </p>
+                        </div>
+                        <button onclick="openArticleModal('Vượt Qua Áp Lực Thi Cử & Kỳ Vọng', 'Học sinh THPT thường đối mặt với áp lực đồng trang lứa (peer pressure) và kỳ vọng từ gia đình.<br><br><strong>3 bước giảm tải áp lực:</strong><br>• <b>Tách bạch kết quả và giá trị bản thân:</b> Một điểm số chưa tốt là tín hiệu cần điều chỉnh phương pháp học, không phải là thất bại của bản thân.<br>• <b>Kỹ thuật Pomodoro:</b> Học tập trung 25 phút, nghỉ ngơi rời mắt khỏi màn hình 5 phút.<br>• <b>Đối thoại cởi mở với bố mẹ:</b> Chia sẻ kế hoạch học tập thực tế thay vì im lặng chịu đựng một mình.')" class="mt-4 text-xs font-bold text-sage-600 hover:text-sage-800 flex items-center gap-1 cursor-pointer">
+                            <span>Đọc hướng dẫn chi tiết</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-3xl p-5 border border-sage-100 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-shield-cat"></i>
+                            </div>
+                            <h4 class="font-bold text-base text-sage-900 mb-1.5">Nhận Diện Ranh Giới An Toàn</h4>
+                            <p class="text-xs text-sage-600 leading-relaxed">
+                                Hiểu về ranh giới cơ thể, cảm xúc và không gian mạng. Bạn luôn có quyền nói "KHÔNG" với bất kỳ hành vi bắt nạt, thao túng tâm lý hay xâm hại nào.
+                            </p>
+                        </div>
+                        <button onclick="openArticleModal('Nhận Diện Ranh Giới An Toàn & Phòng Chống Xâm Hại', 'Mỗi học sinh đều có quyền được tôn trọng về thân thể, danh dự và sự riêng tư.<br><br><strong>Dấu hiệu cảnh báo xâm hại / bạo lực học đường:</strong><br>• Bị đe dọa, cô lập, bôi nhọ trên mạng xã hội (Cyberbullying).<br>• Bị đụng chạm cơ thể hoặc yêu cầu gửi hình ảnh nhạy cảm.<br>• Bị ép buộc giữ bí mật về những hành vi khiến bạn sợ hãi, đau đớn.<br><br><b>Hãy nhớ:</b> Lỗi không bao giờ thuộc về nạn nhân. Hãy báo ngay cho Tầng 3 hoặc gọi Tổng đài 111.')" class="mt-4 text-xs font-bold text-sage-600 hover:text-sage-800 flex items-center gap-1 cursor-pointer">
+                            <span>Đọc hướng dẫn chi tiết</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="bg-white rounded-3xl p-5 border border-sage-100 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-ear-listen"></i>
+                            </div>
+                            <h4 class="font-bold text-base text-sage-900 mb-1.5">Cách Lắng Nghe Khi Bạn Bè Gặp Chuyện</h4>
+                            <p class="text-xs text-sage-600 leading-relaxed">
+                                Đôi khi bạn bè không cần lời khuyên dạy, họ chỉ cần một người ngồi cạnh và nói: "Mình hiểu cảm giác của cậu lúc này".
+                            </p>
+                        </div>
+                        <button onclick="openArticleModal('Nghệ Thuật Lắng Nghe Thấu Cảm Dành Cho Bạn Đồng Hành', 'Khi một người bạn tìm đến bạn để tâm sự:<br><br><strong>NÊN làm:</strong><br>• Lắng nghe trọn vẹn, không ngắt lời hay phán xét.<br>• Công nhận cảm xúc: <i>\"Chắc hẳn cậu đã rất mệt mỏi khi phải giữ chuyện này một mình.\"</i><br><br><strong>KHÔNG NÊN làm:</strong><br>• So sánh nỗi đau: <i>\"Chuyện đó có gì đâu, tớ còn khổ hơn...\"</i><br>• Tự ý gánh vác các ca có dấu hiệu tự hại — hãy kết nối bạn ấy với Giáo viên tâm lý Tầng 3.')" class="mt-4 text-xs font-bold text-sage-600 hover:text-sage-800 flex items-center gap-1 cursor-pointer">
+                            <span>Đọc hướng dẫn chi tiết</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TỔNG HỢP SỐ LIỆU & CỔNG CTV / CHUYÊN GIA ==================== -->
+    <section id="so-lieu" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-sage-600 bg-sage-100 px-3 py-1 rounded-full">Minh bạch & Khoa học</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-sage-900 mt-2">Tổng Hợp Số Liệu Hoạt Động</h2>
+            </div>
+
+            <!-- Tab chuyển đổi góc nhìn Công khai vs CTV/Chuyên gia -->
+            <div class="inline-flex bg-sage-100 p-1 rounded-2xl self-start">
+                <button id="tab-public-btn" onclick="switchDashboardTab('public')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-sage-900 shadow-sm transition cursor-pointer">
+                    Số liệu Lan tỏa (Công khai)
+                </button>
+                <button id="tab-staff-btn" onclick="switchDashboardTab('staff')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-sage-600 hover:text-sage-900 transition cursor-pointer">
+                    Cổng CTV & Chuyên gia Tầng 3
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB 1: SỐ LIỆU CÔNG KHAI TÍCH CỰC -->
+        <div id="dashboard-public" class="space-y-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-6 rounded-3xl border border-sage-100 shadow-sm">
+                    <div class="text-sage-500 text-xs font-semibold uppercase">Lượt lắng nghe đồng đẳng</div>
+                    <div class="text-3xl font-bold text-sage-900 mt-2" id="stat-sessions">428</div>
+                    <div class="text-xs text-emerald-600 mt-1 font-medium"><i class="fa-solid fa-arrow-trend-up"></i> +18% trong tháng này</div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-sage-100 shadow-sm">
+                    <div class="text-sage-500 text-xs font-semibold uppercase">Nhật ký cảm xúc được ghi</div>
+                    <div class="text-3xl font-bold text-sage-900 mt-2">1,290</div>
+                    <div class="text-xs text-sage-500 mt-1">100% lưu cục bộ bảo mật</div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-sage-100 shadow-sm">
+                    <div class="text-sage-500 text-xs font-semibold uppercase">Tài liệu & Kỹ năng thực hành</div>
+                    <div class="text-3xl font-bold text-sage-900 mt-2">36</div>
+                    <div class="text-xs text-skysoft-600 mt-1 font-medium">Kiểm duyệt bởi Tổ tư vấn</div>
+                </div>
+                <div class="bg-white p-6 rounded-3xl border border-sage-100 shadow-sm">
+                    <div class="text-sage-500 text-xs font-semibold uppercase">Mức độ hài lòng sau trò chuyện</div>
+                    <div class="text-3xl font-bold text-sage-900 mt-2">94.5%</div>
+                    <div class="text-xs text-emerald-600 mt-1 font-medium">Cảm thấy nhẹ nhõm hơn</div>
+                </div>
+            </div>
+
+            <!-- Biểu đồ chủ đề học sinh quan tâm -->
+            <div class="bg-white p-6 sm:p-8 rounded-3xl border border-sage-100 shadow-sm">
+                <h3 class="font-bold text-lg text-sage-900 mb-1">Chủ Đề Học Sinh THPT Quan Tâm Nhất Học Kỳ Này</h3>
+                <p class="text-xs text-sage-500 mb-6">Dữ liệu tổng hợp ẩn danh giúp nhà trường xây dựng các chuyên đề kỹ năng sống phù hợp</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-semibold text-sage-800 mb-1">
+                            <span>1. Áp lực học tập, thi cử & định hướng nghề nghiệp</span>
+                            <span>42%</span>
+                        </div>
+                        <div class="w-full bg-sage-100 rounded-full h-3">
+                            <div class="bg-sage-600 h-3 rounded-full" style="width: 42%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-semibold text-sage-800 mb-1">
+                            <span>2. Mối quan hệ bạn bè, giao tiếp & hòa nhập lớp học</span>
+                            <span>27%</span>
+                        </div>
+                        <div class="w-full bg-sage-100 rounded-full h-3">
+                            <div class="bg-emerald-500 h-3 rounded-full" style="width: 27%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-semibold text-sage-800 mb-1">
+                            <span>3. Thấu hiểu & giao tiếp với gia đình, bố mẹ</span>
+                            <span>19%</span>
+                        </div>
+                        <div class="w-full bg-sage-100 rounded-full h-3">
+                            <div class="bg-skysoft-500 h-3 rounded-full" style="width: 19%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-xs sm:text-sm font-semibold text-sage-800 mb-1">
+                            <span>4. Quản lý cảm xúc cá nhân & giấc ngủ</span>
+                            <span>12%</span>
+                        </div>
+                        <div class="w-full bg-sage-100 rounded-full h-3">
+                            <div class="bg-amber-500 h-3 rounded-full" style="width: 12%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: CỔNG CTV & CHUYÊN GIA (MÔ PHỎNG QUY TRÌNH CHUYỂN TUYẾN & BẢO VỆ CTV) -->
+        <div id="dashboard-staff" class="hidden space-y-6">
+            <div class="bg-indigo-50 border border-indigo-200 rounded-3xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold text-indigo-700 uppercase">Không gian điều phối nội bộ 3 tầng</span>
+                    <h3 class="text-lg font-bold text-indigo-950 mt-1">Bảng Theo Dõi Chuyển Tuyến & Giám Sát Chuyên Môn</h3>
+                    <p class="text-xs text-indigo-800 mt-1">Hỗ trợ CTV Tầng 1, Tầng 2 thực hiện đúng nguyên tắc "3 Không" và chống sang chấn thứ cấp.</p>
+                </div>
+                <div class="flex gap-2 text-xs font-semibold">
+                    <span class="bg-white text-emerald-700 px-3 py-2 rounded-xl border border-emerald-200">Tầng 1: 78% ca ổn định</span>
+                    <span class="bg-white text-skysoft-700 px-3 py-2 rounded-xl border border-skysoft-200">Tầng 2: 17% hỗ trợ sâu</span>
+                    <span class="bg-white text-rose-700 px-3 py-2 rounded-xl border border-rose-200">Tầng 3: 5% chuyển tuyến</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Nhật ký chuyển tuyến mô phỏng -->
+                <div class="bg-white rounded-3xl p-6 border border-sage-200 shadow-sm">
+                    <h4 class="font-bold text-base text-sage-900 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-code-branch text-indigo-600"></i>
+                        <span>Nhật Ký Luân Chuyển Ca (Mã hóa ẩn danh)</span>
+                    </h4>
+                    <div id="escalation-log-list" class="space-y-3 text-xs">
+                        <div class="p-3.5 rounded-2xl bg-sage-50 border border-sage-100 flex items-center justify-between">
+                            <div>
+                                <span class="font-mono font-bold text-sage-900">#HS-3910</span>
+                                <span class="text-sage-600 block mt-0.5">Tầng 1 → Tầng 2 (Căng thẳng kỳ thi THPTQG)</span>
+                            </div>
+                            <span class="bg-skysoft-100 text-skysoft-700 font-bold px-2.5 py-1 rounded-lg">Đang hỗ trợ</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-between">
+                            <div>
+                                <span class="font-mono font-bold text-rose-900">#HS-7104</span>
+                                <span class="text-rose-700 block mt-0.5">Tầng 2 → Tầng 3 (Phát hiện dấu hiệu tự hại - Nguyên tắc số 3)</span>
+                            </div>
+                            <span class="bg-rose-600 text-white font-bold px-2.5 py-1 rounded-lg">Chuyên gia tiếp nhận</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sổ tay bỏ túi & Chăm sóc CTV -->
+                <div class="bg-white rounded-3xl p-6 border border-sage-200 shadow-sm space-y-4">
+                    <h4 class="font-bold text-base text-sage-900 flex items-center gap-2">
+                        <i class="fa-solid fa-heart-pulse text-rose-500"></i>
+                        <span>Sổ Tay Bỏ Túi & Giải Tỏa Căng Thẳng Cho CTV</span>
+                    </h4>
+                    <p class="text-xs text-sage-600 leading-relaxed">
+                        Lắng nghe nhiều câu chuyện buồn có thể khiến CTV đồng đẳng bị <strong>sang chấn thứ cấp</strong>. Hãy nhớ bạn không phải tự mình giải quyết mọi nỗi đau của bạn bè.
+                    </p>
+                    <ul class="text-xs text-sage-700 space-y-2 bg-cream-100 p-4 rounded-2xl">
+                        <li>• <strong>Quy tắc giới hạn giờ trực:</strong> Mỗi CTV không trực quá 60 phút/ngày.</li>
+                        <li>• <strong>Phiên giải tỏa (Debriefing):</strong> Họp giám sát chuyên môn vào thứ 6 hàng tuần cùng Giáo viên tâm lý Tầng 3.</li>
+                        <li>• <strong>Cần hỗ trợ ngược:</strong> CTV có thể bấm nút chuyển tuyến bất cứ lúc nào thấy quá tải cảm xúc.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-sage-900 text-sage-200 py-12 px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8 border-b border-sage-800 pb-8">
+            <div class="space-y-3">
+                <div class="flex items-center gap-2 text-white font-bold text-lg">
+                    <i class="fa-solid fa-seedling text-emerald-400"></i>
+                    <span>Trạm Bình Yên - THPT</span>
+                </div>
+                <p class="text-xs text-sage-300 leading-relaxed">
+                    Dự án hỗ trợ sức khỏe tâm lý học sinh THPT theo mô hình 3 tầng kết hợp mạng lưới đồng đẳng và chuyên gia tuyến trên.
+                </p>
+            </div>
+            <div class="space-y-2 text-xs">
+                <h4 class="font-bold text-white uppercase tracking-wider">Đường Dây Nóng Hỗ Trợ 24/7</h4>
+                <p>• Tổng đài Quốc gia Bảo vệ Trẻ em: <strong class="text-amber-300">111</strong> (Miễn phí)</p>
+                <p>• Cấp cứu Y tế khẩn cấp: <strong class="text-rose-400">115</strong></p>
+                <p>• Đường dây nóng Ngày Mai (Hỗ trợ trầm cảm): <strong class="text-emerald-300">096 306 1414</strong></p>
+            </div>
+            <div class="space-y-2 text-xs">
+                <h4 class="font-bold text-white uppercase tracking-wider">Cam Kết Đạo Đức</h4>
+                <p class="text-sage-300 leading-relaxed">
+                    Kênh website là không gian lắng nghe và hỗ trợ đồng đẳng ban đầu, hoàn toàn KHÔNG thay thế cho khám chữa bệnh y tế, chẩn đoán tâm lý chuyên sâu hay cấp cứu khẩn cấp.
+                </p>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-sage-400 gap-2">
+            <span>© 2026 Dự án Hỗ trợ Sức khỏe Tâm lý Học đường 3 Tầng.</span>
+            <span>Nhấn phím <strong>ESC</strong> bất kỳ lúc nào để thoát nhanh sang Google.</span>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING BUTTONS (MOBILE & DESKTOP) ==================== -->
+    <div class="fixed bottom-4 right-4 z-40 flex flex-col gap-2.5 items-end">
+        <button onclick="quickExit()" class="bg-amber-400 hover:bg-amber-300 text-sage-950 font-bold text-xs px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 transition cursor-pointer border border-amber-500/30">
+            <i class="fa-solid fa-person-running"></i>
+            <span>Thoát Nhanh</span>
+        </button>
+        <button onclick="openSOSModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-xl flex items-center gap-2 transition cursor-pointer">
+            <i class="fa-solid fa-phone-volume"></i>
+            <span>SOS Khẩn Cấp (111)</span>
+        </button>
+    </div>
+
+    <!-- ==================== MODAL SOS KHẨN CẤP ==================== -->
+    <div id="sos-modal" class="hidden fixed inset-0 z-50 bg-sage-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border-2 border-rose-500 space-y-5 relative">
+            <button onclick="closeSOSModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-700 flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-3 text-rose-600">
+                <div class="w-12 h-12 rounded-2xl bg-rose-100 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-truck-medical text-2xl"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-rose-700">Hỗ Trợ Khẩn Cấp & Bảo Vệ An Toàn</h3>
+                    <p class="text-xs text-sage-600">Nếu bạn đang gặp nguy hiểm hoặc có ý định tự hại, hãy liên hệ ngay:</p>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <a href="tel:111" class="block bg-rose-600 hover:bg-rose-700 text-white p-4 rounded-2xl shadow transition">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="font-bold text-base">Tổng Đài Quốc Gia Bảo Vệ Trẻ Em</div>
+                            <div class="text-xs text-rose-100">Miễn phí 24/7 • Tư vấn khẩn cấp & can thiệp xâm hại/tự hại</div>
+                        </div>
+                        <span class="text-2xl font-extrabold bg-white text-rose-600 px-3.5 py-1 rounded-xl">111</span>
+                    </div>
+                </a>
+
+                <a href="tel:115" class="block bg-amber-50 hover:bg-amber-100 border border-amber-200 p-4 rounded-2xl transition">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="font-bold text-sm text-amber-950">Cấp Cứu Y Tế Khẩn Cấp</div>
+                            <div class="text-xs text-amber-800">Hỗ trợ y tế & chấn thương khẩn cấp</div>
+                        </div>
+                        <span class="text-xl font-extrabold text-amber-700">115</span>
+                    </div>
+                </a>
+
+                <div class="bg-sage-50 border border-sage-200 p-4 rounded-2xl">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="font-bold text-sm text-sage-900">Phòng Tâm Lý Học Đường (Tầng 3)</div>
+                            <div class="text-xs text-sage-600">Cô Nguyễn Minh Anh - Chuyên viên Tâm lý trường THPT</div>
+                        </div>
+                        <a href="tel:0900000111" class="bg-sage-600 text-white text-xs font-bold px-3 py-2 rounded-xl hover:bg-sage-700">
+                            090x.xxx.111
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-[11px] text-sage-500 text-center">
+                Website này chỉ hỗ trợ lắng nghe ban đầu, không thay thế cấp cứu y tế chuyên khoa.
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL ĐỌC BÀI VIẾT KIẾN THỨC ==================== -->
+    <div id="article-modal" class="hidden fixed inset-0 z-50 bg-sage-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-sage-200 space-y-4 relative">
+            <button onclick="closeArticleModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-700 flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="text-xs font-bold text-sage-600 bg-sage-100 px-3 py-1 rounded-full">Cẩm nang kỹ năng</span>
+            <h3 id="article-modal-title" class="text-xl font-bold text-sage-900">Tiêu đề bài viết</h3>
+            <div id="article-modal-body" class="text-sm text-sage-700 leading-relaxed space-y-2 max-h-80 overflow-y-auto pr-1">
+            </div>
+            <div class="pt-3 border-t border-sage-100 flex justify-end">
+                <button onclick="closeArticleModal()" class="bg-sage-600 text-white text-xs font-bold px-5 py-2.5 rounded-xl hover:bg-sage-700 cursor-pointer">Đã hiểu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- 1. QUẢN LÝ TRẠNG THÁI NGƯỜI DÙNG & MÃ ẨN DANH ---
+        let userState = {
+            anonId: localStorage.getItem('tby_anon_id') || null,
+            consented: localStorage.getItem('tby_consented') === 'true',
+            currentTier: 1,
+            escalated: false
+        };
+
+        // Cập nhật UI định danh khi tải trang
+        function updateIdentityUI() {
+            const navBadge = document.getElementById('nav-anon-id');
+            const heroCode = document.getElementById('hero-anon-code');
+            const heroDesc = document.getElementById('hero-consent-desc');
+            const chatId = document.getElementById('chat-triage-id');
+
+            if (userState.anonId && userState.consented) {
+                navBadge.textContent = userState.anonId;
+                heroCode.textContent = userState.anonId;
+                heroCode.classList.add('text-emerald-700', 'border-emerald-300');
+                heroDesc.textContent = 'Đã xác nhận đồng thuận tự nguyện & bảo mật. Bạn có thể bắt đầu trò chuyện ẩn danh ngay.';
+                chatId.textContent = `Mã của bạn: ${userState.anonId}`;
+            } else {
+                navBadge.textContent = 'Chưa định danh';
+                heroCode.textContent = 'Chưa kích hoạt';
+                chatId.textContent = 'Mã của bạn: #HS-KHÁCH';
+            }
+        }
+
+        // Kích hoạt đồng thuận và sinh mã ngẫu nhiên
+        function activateAnonymousID() {
+            const c1 = document.getElementById('chk-voluntary').checked;
+            const c2 = document.getElementById('chk-parent').checked;
+            const c3 = document.getElementById('chk-safety').checked;
+            const msgBox = document.getElementById('consent-message');
+
+            if (!c1 || !c2 || !c3) {
+                msgBox.className = 'mb-3 text-xs font-medium p-3 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 block';
+                msgBox.innerHTML = '<i class="fa-solid fa-circle-exclamation mr-1"></i> Vui lòng tích chọn đầy đủ 3 cam kết tự nguyện, đồng thuận phụ huynh và quy tắc an toàn.';
+                return;
+            }
+
+            if (!userState.anonId) {
+                const randomNum = Math.floor(1000 + Math.random() * 9000);
+                userState.anonId = `#HS-${randomNum}`;
+            }
+            userState.consented = true;
+            localStorage.setItem('tby_anon_id', userState.anonId);
+            localStorage.setItem('tby_consented', 'true');
+
+            msgBox.className = 'mb-3 text-xs font-medium p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 block';
+            msgBox.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Đã kích hoạt thành công! Mã ẩn danh của bạn là <strong>${userState.anonId}</strong>.`;
+            updateIdentityUI();
+        }
+
+        // --- 2. TÍNH NĂNG THOÁT NHANH & SOS ---
+        function quickExit() {
+            // Chuyển hướng ngay lập tức và xóa lịch sử trang hiện tại để bảo vệ quyền riêng tư
+            window.location.replace('https://www.google.com');
+        }
+
+        // Hỗ trợ nhấn phím ESC 2 lần hoặc 1 lần để thoát nhanh
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                quickExit();
+            }
+        });
+
+        function openSOSModal() {
+            document.getElementById('sos-modal').classList.remove('hidden');
+        }
+        function closeSOSModal() {
+            document.getElementById('sos-modal').classList.add('hidden');
+        }
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // --- 3. BOX CHAT ẨN DANH, PHÂN TẦNG & CẢNH BÁO TỪ KHÓA TỰ ĐỘNG ---
+        const tierProfiles = {
+            1: {
+                badge: 'T1',
+                color: 'bg-emerald-500',
+                name: 'Bạn Đồng Hành (Tầng 1)',
+                role: 'CTV cùng trang lứa • Lắng nghe đồng đẳng • Nguyên tắc 3 Không',
+                greeting: 'Chào bạn, mình là Bạn Đồng Hành ở Tầng 1. Hôm nay của bạn thế nào? Ở đây không có sự phán xét nào cả, bạn cứ thoải mái chia sẻ nhé.'
+            },
+            2: {
+                badge: 'T2',
+                color: 'bg-skysoft-600',
+                name: 'Nhóm Nòng Cốt Cấp Trường (Tầng 2)',
+                role: 'CTV chuyên sâu • Hỗ trợ kỹ năng cân bằng & sơ cứu tinh thần',
+                greeting: 'Chào bạn, mình thuộc Nhóm Nòng Cốt Đồng Đẳng (Tầng 2). Mình ở đây để lắng nghe và cùng bạn tìm cách tháo gỡ những căng thẳng hiện tại.'
+            },
+            3: {
+                badge: 'T3',
+                color: 'bg-indigo-600',
+                name: 'Chuyên Viên Tâm Lý Học Đường (Tầng 3)',
+                role: 'Tổ tư vấn tâm lý trường • Bảo mật chuyên môn & Hỗ trợ can thiệp',
+                greeting: 'Chào em, cô/thầy từ Tổ Tư Vấn Tâm Lý Học Đường (Tầng 3) đã kết nối với em. Em đang ở trong không gian an toàn, hãy chia sẻ điều đang làm em bận tâm nhất nhé.'
+            }
+        };
+
+        // Danh sách từ khóa rủi ro tự hại / xâm hại cần kích hoạt cảnh báo đỏ
+        const highRiskKeywords = [
+            'tự tử', 'tu tu', 'tự hại', 'tu hai', 'muốn chết', 'muon chet',
+            'rạch tay', 'rach tay', 'nhảy lầu', 'nhay lau', 'kết thúc cuộc sống',
+            'xâm hại', 'xam hai', 'bị đánh', 'bi danh', 'bạo lực', 'bao luc', 'hiếp', 'cưỡng bức'
+        ];
+
+        function startChatSession(tier) {
+            // Nếu chưa xác nhận đồng thuận, tự động cấp mã tạm nhưng nhắc nhở nhẹ
+            if (!userState.anonId) {
+                const randomNum = Math.floor(1000 + Math.random() * 9000);
+                userState.anonId = `#HS-${randomNum}`;
+                localStorage.setItem('tby_anon_id', userState.anonId);
+                updateIdentityUI();
+            }
+
+            userState.currentTier = tier;
+            userState.escalated = (tier === 3);
+
+            document.getElementById('triage-panel').classList.add('hidden');
+            document.getElementById('chat-interface').classList.remove('hidden');
+            document.getElementById('auto-risk-banner').classList.add('hidden');
+
+            applyTierHeader(tier);
+
+            const messagesContainer = document.getElementById('chat-messages');
+            messagesContainer.innerHTML = '';
+
+            // Tin nhắn hệ thống mở đầu
+            appendSystemNotice(`Đã kết nối ẩn danh với mã ${userState.anonId}. Cuộc trò chuyện tuân thủ nguyên tắc "3 Không".`);
+            appendMessage('supporter', tierProfiles[tier].greeting);
+        }
+
+        function applyTierHeader(tier) {
+            const profile = tierProfiles[tier];
+            const avatar = document.getElementById('supporter-avatar');
+            avatar.textContent = profile.badge;
+            avatar.className = `w-10 h-10 rounded-full ${profile.color} flex items-center justify-center font-bold text-white shadow`;
+            document.getElementById('supporter-name').textContent = profile.name;
+            document.getElementById('supporter-role').textContent = profile.role;
+
+            const btnEscalate = document.getElementById('btn-escalate');
+            if (tier === 3) {
+                btnEscalate.classList.add('hidden');
+            } else {
+                btnEscalate.classList.remove('hidden');
+            }
+        }
+
+        function resetChatTriage() {
+            document.getElementById('chat-interface').classList.add('hidden');
+            document.getElementById('triage-panel').classList.remove('hidden');
+        }
+
+        function escalateToTier3(isAutoRisk = false) {
+            if (userState.currentTier === 3 && !isAutoRisk) return;
+            userState.currentTier = 3;
+            userState.escalated = true;
+            applyTierHeader(3);
+
+            if (isAutoRisk) {
+                document.getElementById('auto-risk-banner').classList.remove('hidden');
+                appendSystemNotice('CẢNH BÁO ĐỎ: Phát hiện từ khóa rủi ro. Hệ thống tự động gỡ bỏ giới hạn CTV đồng đẳng và chuyển tuyến khẩn cấp lên Chuyên gia Tầng 3.');
+                appendMessage('supporter', 'Em ơi, hệ thống vừa chuyển kết nối của em sang trực tiếp Chuyên gia Tâm lý Tầng 3. An toàn và tính mạng của em là điều quan trọng nhất lúc này. Nếu em đang gặp nguy hiểm ngay bây giờ, hãy bấm nút "Gọi 111 / SOS Ngay" màu đỏ hoặc gọi cho người thân tin cậy bên cạnh nhé. Cô/thầy đang ở đây lắng nghe em.');
+            } else {
+                appendSystemNotice('Yêu cầu chuyển tuyến thành công: Cuộc trò chuyện đã được nâng cấp lên Tổ Tư Vấn Tâm Lý (Tầng 3).');
+                appendMessage('supporter', tierProfiles[3].greeting);
+            }
+
+            // Ghi nhận vào nhật ký chuyển tuyến ở Dashboard CTV
+            const logList = document.getElementById('escalation-log-list');
+            if (logList) {
+                const newLog = document.createElement('div');
+                newLog.className = `p-3.5 rounded-2xl ${isAutoRisk ? 'bg-rose-50 border-rose-200' : 'bg-indigo-50 border-indigo-200'} border flex items-center justify-between`;
+                newLog.innerHTML = `
+                    <div>
+                        <span class="font-mono font-bold text-sage-900">${userState.anonId}</span>
+                        <span class="text-sage-700 block mt-0.5">${isAutoRisk ? 'Cảnh báo tự động → Tầng 3 (Nguy cơ cao)' : 'Chuyển tuyến chủ động → Tầng 3'}</span>
+                    </div>
+                    <span class="bg-indigo-600 text-white font-bold px-2.5 py-1 rounded-lg">Vừa xong</span>
+                `;
+                logList.prepend(newLog);
+            }
+        }
+
+        function sendQuickPrompt(text) {
+            document.getElementById('chat-input').value = text;
+            handleSendMessage(new Event('submit'));
+        }
+
+        function handleSendMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appendMessage('user', text);
+            input.value = '';
+
+            // Kiểm tra từ khóa rủi ro cao
+            const lowerText = text.toLowerCase();
+            const hasRisk = highRiskKeywords.some(kw => lowerText.includes(kw));
+
+            if (hasRisk) {
+                setTimeout(() => {
+                    escalateToTier3(true);
+                }, 400);
+                return;
+            }
+
+            // Phản hồi mô phỏng ấm áp, đúng vai trò không chẩn đoán
+            setTimeout(() => {
+                let reply = '';
+                if (userState.currentTier === 1) {
+                    reply = 'Cảm ơn bạn đã tin tưởng chia sẻ với mình. Nghe những điều bạn kể, mình hiểu bạn đang mang nhiều suy nghĩ trong lòng. Bạn có muốn kể rõ hơn điều gì khiến bạn thấy nặng nề nhất lúc này không?';
+                } else if (userState.currentTier === 2) {
+                    reply = 'Mình ghi nhận cảm xúc của bạn lúc này là hoàn toàn có cơ sở. Khi căng thẳng kéo dài, cơ thể và tâm trí đều dễ mệt mỏi. Bạn đã thử chia sẻ điều này với ai trong gia đình chưa, hay chúng mình thử cùng nhau thực hành bài thở 4-7-8 một chút nhé?';
+                } else {
+                    reply = 'Cảm ơn em đã dũng cảm nói ra suy nghĩ của mình. Cô/thầy đang lắng nghe em đây. Em có muốn đặt lịch trao đổi trực tiếp tại Phòng Tâm lý học đường (hoặc gọi điện thoại bảo mật) để thầy/cô hỗ trợ em kỹ hơn không?';
+                }
+                appendMessage('supporter', reply);
+            }, 800);
+        }
+
+        function appendMessage(sender, text) {
+            const container = document.getElementById('chat-messages');
+            const wrapper = document.createElement('div');
+            const time = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+
+            if (sender === 'user') {
+                wrapper.className = 'flex flex-col items-end';
+                wrapper.innerHTML = `
+                    <div class="max-w-[80%] bg-sage-600 text-white px-4 py-3 rounded-2xl rounded-br-sm text-sm shadow-sm leading-relaxed">
+                        ${escapeHTML(text)}
+                    </div>
+                    <span class="text-[10px] text-sage-400 mt-1">${userState.anonId} • ${time}</span>
+                `;
+            } else {
+                wrapper.className = 'flex flex-col items-start';
+                wrapper.innerHTML = `
+                    <div class="max-w-[82%] bg-white border border-sage-200 text-sage-900 px-4 py-3 rounded-2xl rounded-bl-sm text-sm shadow-sm leading-relaxed">
+                        ${escapeHTML(text)}
+                    </div>
+                    <span class="text-[10px] text-sage-500 mt-1">${tierProfiles[userState.currentTier].name} • ${time}</span>
+                `;
+            }
+            container.appendChild(wrapper);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function appendSystemNotice(text) {
+            const container = document.getElementById('chat-messages');
+            const div = document.createElement('div');
+            div.className = 'text-center my-2';
+            div.innerHTML = `<span class="inline-block bg-sage-100 text-sage-700 text-[11px] font-medium px-3.5 py-1.5 rounded-full border border-sage-200">${text}</span>`;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+
+        // --- 4. NHẬT KÝ CẢM XÚC (LOCALSTORAGE) ---
+        let selectedMoodObj = null;
+
+        const moodSuggestions = {
+            5: 'Thật tuyệt vời! Hãy lưu giữ năng lượng tích cực này bằng cách viết ra 1 điều biết ơn hôm nay hoặc lan tỏa lời khen tới một người bạn nhé.',
+            4: 'Một ngày bình yên là món quà quý giá. Bạn có thể dành 10 phút nghe bản nhạc yêu thích hoặc đọc sách để duy trì sự cân bằng này.',
+            3: 'Khi cơ thể báo hiệu "hơi mệt", đừng ép bản thân làm việc quá sức. Hãy thử uống một cốc nước ấm, vươn vai và ngủ sớm hơn 30 phút tối nay.',
+            2: 'Cảm giác lo âu thường xuất hiện khi ta nghĩ quá nhiều về điều chưa tới. Hãy kéo xuống phần "Kỹ thuật thở 4-7-8" ngay bên dưới để làm dịu nhịp tim nhé!',
+            1: 'Ôm bạn một cái thật ấm áp. Buồn bã là cảm xúc tự nhiên của con người. Nếu nỗi buồn kéo dài, đừng ngần ngại mở Box Chat Tầng 1 hoặc Tầng 2 để có người nghe bạn tâm sự nhé.'
+        };
+
+        function selectMood(label, emoji, score, btnEl) {
+            selectedMoodObj = { label, emoji, score };
+            document.querySelectorAll('.mood-btn').forEach(b => {
+                b.classList.remove('border-sage-600', 'bg-sage-50', 'scale-105');
+            });
+            btnEl.classList.add('border-sage-600', 'bg-sage-50', 'scale-105');
+        }
+
+        function saveMoodEntry() {
+            if (!selectedMoodObj) {
+                const sugBox = document.getElementById('mood-suggestion-box');
+                sugBox.classList.remove('hidden');
+                document.getElementById('mood-suggestion-text').textContent = 'Bạn hãy chọn một biểu tượng cảm xúc phía trên trước khi lưu nhé!';
+                return;
+            }
+
+            const note = document.getElementById('mood-note').value.trim();
+            const entries = JSON.parse(localStorage.getItem('tby_mood_entries') || '[]');
+            const todayStr = new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+
+            entries.push({
+                date: todayStr,
+                label: selectedMoodObj.label,
+                emoji: selectedMoodObj.emoji,
+                score: selectedMoodObj.score,
+                note: note || 'Không có ghi chú thêm.'
+            });
+
+            // Giữ tối đa 14 mục gần nhất
+            if (entries.length > 14) entries.shift();
+            localStorage.setItem('tby_mood_entries', JSON.stringify(entries));
+
+            // Hiển thị gợi ý thông minh
+            const sugBox = document.getElementById('mood-suggestion-box');
+            sugBox.classList.remove('hidden');
+            document.getElementById('mood-suggestion-text').textContent = moodSuggestions[selectedMoodObj.score];
+
+            document.getElementById('mood-note').value = '';
+            renderMoodDashboard();
+        }
+
+        function clearMoodHistory() {
+            localStorage.removeItem('tby_mood_entries');
+            renderMoodDashboard();
+        }
+
+        function renderMoodDashboard() {
+            let entries = JSON.parse(localStorage.getItem('tby_mood_entries') || '[]');
+
+            // Dữ liệu mẫu ban đầu nếu người dùng chưa nhập gì để biểu đồ trực quan
+            if (entries.length === 0) {
+                entries = [
+                    { date: 'T2', label: 'Bình yên', emoji: '🙂', score: 4, note: 'Khởi đầu tuần mới ổn định.' },
+                    { date: 'T3', label: 'Lo âu', emoji: '😟', score: 2, note: 'Hơi lo bài kiểm tra Toán 15 phút.' },
+                    { date: 'T4', label: 'Hơi mệt', emoji: '😐', score: 3, note: 'Học thêm buổi tối hơi buồn ngủ.' },
+                    { date: 'T5', label: 'Rất vui', emoji: '😄', score: 5, note: 'Được điểm cao môn Văn!' }
+                ];
+            }
+
+            const barsContainer = document.getElementById('mood-chart-bars');
+            const labelsContainer = document.getElementById('mood-chart-labels');
+            const listContainer = document.getElementById('mood-history-list');
+
+            barsContainer.innerHTML = '';
+            labelsContainer.innerHTML = '';
+            listContainer.innerHTML = '';
+
+            // Lấy 7 ngày gần nhất cho biểu đồ
+            const recent7 = entries.slice(-7);
+            const barColors = {
+                5: 'bg-emerald-500',
+                4: 'bg-sage-500',
+                3: 'bg-amber-400',
+                2: 'bg-skysoft-500',
+                1: 'bg-rose-400'
+            };
+
+            recent7.forEach(item => {
+                const heightPercent = item.score * 20;
+                const barWrapper = document.createElement('div');
+                barWrapper.className = 'flex flex-col items-center flex-1 h-full justify-end';
+                barWrapper.innerHTML = `
+                    <span class="text-sm mb-1">${item.emoji}</span>
+                    <div class="w-full max-w-[32px] ${barColors[item.score]} rounded-t-xl transition-all duration-500" style="height: ${heightPercent}%"></div>
+                `;
+                barsContainer.appendChild(barWrapper);
+
+                const lbl = document.createElement('span');
+                lbl.className = 'flex-1 text-center truncate';
+                lbl.textContent = item.date;
+                labelsContainer.appendChild(lbl);
+            });
+
+            // Danh sách lịch sử đảo ngược (mới nhất lên đầu)
+            [...entries].reverse().forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'p-3 rounded-2xl bg-cream-50 border border-sage-100 flex items-start gap-3 text-xs';
+                row.innerHTML = `
+                    <span class="text-2xl">${item.emoji}</span>
+                    <div class="flex-1">
+                        <div class="flex justify-between font-bold text-sage-900">
+                            <span>${item.label}</span>
+                            <span class="text-sage-400 font-normal">${item.date}</span>
+                        </div>
+                        <p class="text-sage-600 mt-0.5">${escapeHTML(item.note)}</p>
+                    </div>
+                `;
+                listContainer.appendChild(row);
+            });
+        }
+
+        // --- 5. BÀI TẬP THỞ 4-7-8 TƯƠNG TÁC ---
+        let breathInterval = null;
+        let isBreathing = false;
+
+        function toggleBreathingExercise() {
+            const btn = document.getElementById('breath-btn');
+            const circle = document.getElementById('breath-circle');
+            const phaseText = document.getElementById('breath-phase');
+            const timerText = document.getElementById('breath-timer');
+
+            if (isBreathing) {
+                clearInterval(breathInterval);
+                isBreathing = false;
+                btn.textContent = 'Bắt Đầu Luyện Thở';
+                circle.className = 'breathing-circle w-32 h-32 rounded-full bg-sage-300/60 flex items-center justify-center shadow-inner';
+                phaseText.textContent = 'Sẵn sàng';
+                timerText.textContent = '4s - 7s - 8s';
+                return;
+            }
+
+            isBreathing = true;
+            btn.textContent = 'Dừng Luyện Thở';
+
+            let second = 0; // Chu kỳ 19 giây: 0-3 (Hít 4s), 4-10 (Giữ 7s), 11-18 (Thở 8s)
+            function updateBreathStep() {
+                const step = second % 19;
+                if (step < 4) {
+                    circle.className = 'breathing-circle breathing-inhale w-32 h-32 rounded-full flex items-center justify-center shadow-inner';
+                    phaseText.textContent = 'Hít vào';
+                    timerText.textContent = `${4 - step}s`;
+                } else if (step < 11) {
+                    circle.className = 'breathing-circle breathing-hold w-32 h-32 rounded-full flex items-center justify-center shadow-inner';
+                    phaseText.textContent = 'Giữ hơi';
+                    timerText.textContent = `${11 - step}s`;
+                } else {
+                    circle.className = 'breathing-circle breathing-exhale w-32 h-32 rounded-full flex items-center justify-center shadow-inner';
+                    phaseText.textContent = 'Thở ra chậm';
+                    timerText.textContent = `${19 - step}s`;
+                }
+                second++;
+            }
+
+            updateBreathStep();
+            breathInterval = setInterval(updateBreathStep, 1000);
+        }
+
+        // --- 6. MODAL BÀI VIẾT & DASHBOARD TABS ---
+        function openArticleModal(title, htmlContent) {
+            document.getElementById('article-modal-title').textContent = title;
+            document.getElementById('article-modal-body').innerHTML = htmlContent;
+            document.getElementById('article-modal').classList.remove('hidden');
+        }
+        function closeArticleModal() {
+            document.getElementById('article-modal').classList.add('hidden');
+        }
+
+        function switchDashboardTab(tab) {
+            const pubDiv = document.getElementById('dashboard-public');
+            const staffDiv = document.getElementById('dashboard-staff');
+            const pubBtn = document.getElementById('tab-public-btn');
+            const staffBtn = document.getElementById('tab-staff-btn');
+
+            if (tab === 'public') {
+                pubDiv.classList.remove('hidden');
+                staffDiv.classList.add('hidden');
+                pubBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-sage-900 shadow-sm transition cursor-pointer';
+                staffBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-sage-600 hover:text-sage-900 transition cursor-pointer';
+            } else {
+                pubDiv.classList.add('hidden');
+                staffDiv.classList.remove('hidden');
+                staffBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-sage-900 shadow-sm transition cursor-pointer';
+                pubBtn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-sage-600 hover:text-sage-900 transition cursor-pointer';
+            }
+        }
+
+        // Khởi chạy khi tải trang
+        window.addEventListener('DOMContentLoaded', () => {
+            updateIdentityUI();
+            renderMoodDashboard();
+        });
+    </script>
+</body>
+</html>
